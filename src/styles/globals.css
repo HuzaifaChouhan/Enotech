@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --ease-structural: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  background: #F5F1E8;
+}
+
+body {
+  font-family: var(--font-body);
+  background: #F5F1E8;
+  color: #242424;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4,
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.tech-label {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.65rem;
+  font-weight: 500;
+  opacity: 0.65;
+}
+
+/* ---------- No horizontal overflow anywhere ---------- */
+#root {
+  overflow-x: clip;
+  width: 100%;
+}
+
+/* ---------- Duotone documentary-photography treatment ---------- */
+.img-industrial {
+  filter: grayscale(1) contrast(1.08) brightness(0.98);
+  mix-blend-mode: luminosity;
+}
+.img-industrial-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #242424;
+}
+.img-industrial-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tint, #173F8A);
+  mix-blend-mode: color;
+  pointer-events: none;
+}
+.img-industrial-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Technical grid overlay ---------- */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(36,36,36,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36,36,36,0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.crosshair {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+.crosshair::before,
+.crosshair::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+.crosshair::before {
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+.crosshair::after {
+  top: 50%;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  transform: translateY(-50%);
+}
+
+/* ---------- Custom cursor ---------- */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #242424;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  will-change: transform, width, height;
+}
+
+@media (max-width: 900px), (hover: none) {
+  .custom-cursor { display: none; }
+}
+
+/* ---------- Structural line drawing ---------- */
+.draw-line path,
+.draw-line line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+
+/* ---------- Marquee / horizontal strip ---------- */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ---------- Focus states ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #F26A21;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

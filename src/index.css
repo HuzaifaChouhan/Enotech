@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-enotech-deep-blue: #173F8A;
+  --color-enotech-electric-blue: #1677FF;
+  --color-enotech-orange: #F26A21;
+  --color-enotech-yellow: #F4C430;
+  --color-enotech-teal: #008C95;
+  --color-enotech-concrete: #D8D3C8;
+  --color-enotech-warm-white: #F5F1E8;
+  --color-enotech-charcoal: #242424;
+  --color-enotech-burgundy: #8E3040;
+  --color-enotech-green: #4F8A5B;
+
+  --font-display: 'Space Grotesk', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', 'Helvetica Neue', sans-serif;
+}
