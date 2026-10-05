@@ -111,7 +111,7 @@ export default function WorkGallery() {
           {siteImages.stripA.map((src, idx) => (
             <div
               key={idx}
-              className="w-[240px] md:w-[320px] aspect-[4/3] flex-shrink-0 relative overflow-hidden"
+              className="w-60 md:w-[320px] aspect-4/3 shrink-0 relative overflow-hidden"
             >
               <IndustrialImage
                 src={src}
